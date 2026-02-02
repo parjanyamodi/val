@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  /* Romantic Color Palette */
+  --rose-gold: #B76E79;
+  --rose-gold-light: #D4A5A5;
+  --champagne: #F7E7CE;
+  --blush: #FFB6C1;
+  --wine: #722F37;
+  --deep-wine: #4A1C23;
+  --midnight: #0D0D1A;
+  --cosmic: #1A1A2E;
+  --gold: #D4AF37;
+  --gold-light: #F4E4BC;
+  
+  /* Backgrounds */
+  --bg-primary: #0A0A12;
+  --bg-secondary: #12121F;
+  --bg-card: rgba(26, 26, 46, 0.6);
+  
+  /* Text */
+  --text-primary: #F7E7CE;
+  --text-secondary: #D4A5A5;
+  --text-accent: #FFB6C1;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-script: var(--font-script);
+  
+  --color-rose-gold: var(--rose-gold);
+  --color-champagne: var(--champagne);
+  --color-blush: var(--blush);
+  --color-wine: var(--wine);
+  --color-gold: var(--gold);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rose-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose-gold-light);
+}
+
+/* Font utilities */
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
+
+.font-sans {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--champagne) 0%, var(--rose-gold) 50%, var(--blush) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--champagne) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-rose {
+  box-shadow: 0 0 20px rgba(183, 110, 121, 0.4),
+              0 0 40px rgba(183, 110, 121, 0.2),
+              0 0 60px rgba(183, 110, 121, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4),
+              0 0 40px rgba(212, 175, 55, 0.2),
+              0 0 60px rgba(212, 175, 55, 0.1);
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(183, 110, 121, 0.5),
+               0 0 20px rgba(183, 110, 121, 0.3),
+               0 0 30px rgba(183, 110, 121, 0.2);
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(26, 26, 46, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(183, 110, 121, 0.2);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(183, 110, 121, 0.4),
+                0 0 40px rgba(183, 110, 121, 0.2);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(183, 110, 121, 0.6),
+                0 0 60px rgba(183, 110, 121, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.05); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Canvas container */
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+/* Content overlay */
+.content-overlay {
+  position: relative;
+  z-index: 10;
+}
+
+/* Prevent selection on interactive elements */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide on mobile warning */
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+}
